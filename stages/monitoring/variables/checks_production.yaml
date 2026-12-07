@@ -108,6 +108,7 @@ items:
     warningThreshold: "10"
     criticalThreshold: "5"
     flowOperator: downwards
+    defaultMessage: "The provisioning file has been placed back"
     notify:
       - gotify
       - telegram

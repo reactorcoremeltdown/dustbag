@@ -32,3 +32,12 @@ suppressedBy = {{ . }}.sh
 {{- if .hostname }}
 hostname = {{ .hostname }}
 {{- end -}}
+{{- if .defaultMessage }}
+defaultMessage = {{ .defaultMessage }}
+{{- end -}}
+{{- if .warningMessage }}
+warningMessage = {{ .warningMessage }}
+{{- end -}}
+{{- if .criticalMessage }}
+criticalMessage = {{ .criticalMessage }}
+{{- end -}}
