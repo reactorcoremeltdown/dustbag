@@ -297,17 +297,6 @@ items:
     notify:
       - telegram
       - alert_fatigue
-  - name: chatserver_backups
-    plugin: check_duplicity_backup
-    option: file:///var/storage/wastebox/Backups/chatserver-backups/
-    interval: 6h
-    description: Databag backups
-    hostname: garage.rcmd.space
-    suppressedBy:
-      - webdav_filesystem
-    notify:
-      - telegram
-      - alert_fatigue
   - name: kanboard_backups
     plugin: check_duplicity_backup
     option: file:///var/storage/wastebox/Backups/kanboard/
