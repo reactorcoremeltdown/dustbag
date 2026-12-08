@@ -259,19 +259,6 @@ items:
       - gotify
       - telegram
       - alert_fatigue
-  - name: rbw_proxy
-    plugin: check_http_success_rate
-    warningThreshold: "99"
-    criticalThreshold: "97"
-    flowOperator: downwards
-    option: https://rbw.rcmd.space/healthcheck
-    interval: 1m
-    description: RCMD Internal API, RBW proxy
-    hostname: garage.rcmd.space
-    notify:
-      - gotify
-      - telegram
-      - alert_fatigue
   - name: api_https
     plugin: check_https_certificate
     option: api.rcmd.space
