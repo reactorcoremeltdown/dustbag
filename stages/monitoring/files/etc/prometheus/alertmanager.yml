@@ -1,0 +1,20 @@
+# Managed by https://git.rcmd.space/rcmd/dustbag
+---
+route:
+  receiver: webhook
+
+receivers:
+  - name: webhook
+    webhook_configs:
+      - url: http://127.0.0.1:9000/hooks/telegram
+        send_resolved: true
+        max_alerts: 0
+        http_config:
+          authorization:
+            credentials: PROMETHEUS
+      - url: http://127.0.0.1:9000/hooks/gotify
+        send_resolved: true
+        max_alerts: 0
+        http_config:
+          authorization:
+            credentials: PROMETHEUS

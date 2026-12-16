@@ -1,5 +1,5 @@
-# Main server
-ifeq ($(MACHINE_ROLE), production)
+# Outpost server
+ifeq ($(MACHINE_ROLE), outpost)
 monitoring: repos monitoring_begin wtfd checks prometheus monitoring_end
 	@echo "$(ccgreen)Setting up monitoring completed$(ccend)"
 else
@@ -16,7 +16,7 @@ checks:
 	@echo "$(ccgreen)Installing DAFUQ checks completed$(ccend)"
 
 prometheus:
-	iac stages/monitoring/configs/prometheus.yaml
+	iac stages/monitoring/configs/monitoring_outpost.yaml
 	@echo "$(ccgreen)Installing prometheus completed$(ccend)"
 
 monitoring_begin:

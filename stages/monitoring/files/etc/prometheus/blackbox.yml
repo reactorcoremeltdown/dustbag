@@ -1,0 +1,62 @@
+# Managed by https://git.rcmd.space/rcmd/dustbag
+---
+modules:
+  https_2xx:
+    prober: http
+    timeout: 10s
+    http:
+      method: GET
+      valid_status_codes: []
+      valid_http_versions: ["HTTP/1.1", "HTTP/2.0"]
+      follow_redirects: true
+      fail_if_not_ssl: true
+      preferred_ip_protocol: ip4
+      ip_protocol_fallback: true
+      headers:
+        User-Agent: "blackbox-exporter/probe"
+      tls_config:
+        insecure_skip_verify: false
+        min_version: TLS12
+
+  http_2xx:
+    prober: http
+    timeout: 5s
+    http:
+      method: GET
+      valid_status_codes: []        # any 2xx
+      follow_redirects: true
+      preferred_ip_protocol: ip4
+      ip_protocol_fallback: false
+
+  http_protected:
+    prober: http
+    timeout: 3s
+    http:
+      method: GET
+      valid_status_codes: [401, 403]
+      follow_redirects: false
+      fail_if_ssl: true
+      preferred_ip_protocol: ip4
+      ip_protocol_fallback: false
+
+  https_2xx_no_redirect:
+    prober: http
+    timeout: 10s
+    http:
+      method: GET
+      valid_status_codes: [200]
+      follow_redirects: false
+      fail_if_not_ssl: true
+      preferred_ip_protocol: ip4
+      ip_protocol_fallback: true
+      tls_config:
+        min_version: TLS12
+
+  tcp_tls:
+    prober: tcp
+    timeout: 5s
+    tcp:
+      tls: true
+      preferred_ip_protocol: ip4
+      tls_config:
+        min_version: TLS12

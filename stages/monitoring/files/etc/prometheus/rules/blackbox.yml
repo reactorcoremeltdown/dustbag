@@ -1,0 +1,45 @@
+# Managed by https://git.rcmd.space/rcmd/dustbag
+---
+groups:
+  - name: blackbox-sites
+    rules:
+      - record: site:probe_success:ratio_1h
+        expr: avg_over_time(probe_success{job="websites"}[1h])
+      - alert: SiteSuccessRateLow
+        expr: site:probe_success:ratio_1h < 0.9
+        for: 3m
+        labels:
+          severity: critical
+        annotations:
+          summary: "{{ with $labels.site }}{{ . }}{{ else }}{{ $labels.instance }}{{ end }} success rate {{ $value | humanizePercentage }} over the last 1h"
+          resolved_summary: "{{ with $labels.site }}{{ . }}{{ else }}{{ $labels.instance }}{{ end }} success rate back above 90% over the last 1h"
+          description: "Less than 90% of probes of {{ $labels.instance }} succeeded in the last 1 hour."
+      - record: internal_websites:probe_success:ratio_1h
+        expr: avg_over_time(probe_success{job="internal_websites"}[1h])
+      - alert: InternalWebsitesSuccessRateLow
+        expr: internal_websites:probe_success:ratio_1h < 0.9
+        for: 3m
+        labels:
+          severity: critical
+        annotations:
+          summary: "{{ with $labels.site }}{{ . }}{{ else }}{{ $labels.instance }}{{ end }} success rate {{ $value | humanizePercentage }} over the last 1h"
+          resolved_summary: "{{ with $labels.site }}{{ . }}{{ else }}{{ $labels.instance }}{{ end }} success rate back above 90% over the last 1h"
+          description: "Less than 90% of probes of {{ $labels.instance }} succeeded in the last 1 hour."
+      - alert: CertificateExpires
+        expr: (probe_ssl_earliest_cert_expiry - time()) / 86400 < 7
+        for: 3m
+        labels:
+          severity: critical
+        annotations:
+          summary: "The certificate of {{ with $labels.site }}{{ . }}{{ else }}{{ $labels.instance }}{{ end }} expires in {{ $value }} days!"
+          resolved_summary: "The certificate of {{ with $labels.site }}{{ . }}{{ else }}{{ $labels.instance }}{{ end }} has been renewed"
+          description: "The certificate of {{ $labels.instance }} expires in less than 7 days."
+      - alert: SystemdUnitFailed
+        expr: node_systemd_unit_state{state="failed"} == 1
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Unit {{ $labels.name }} failed on {{ $labels.job }}, check with journalctl -xeu {{ $labels.name }}"
+          resolved_summary: "Unit {{ $labels.name }} restored on {{ $labels.job }}"
+          description: "Monitoring systemd units"

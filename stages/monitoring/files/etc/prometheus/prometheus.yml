@@ -1,53 +1,86 @@
 # Managed by https://git.rcmd.space/rcmd/dustbag
+---
 global:
-  scrape_interval:     15s
+  scrape_interval: 15s
   evaluation_interval: 15s
-
   external_labels:
     monitor: 'example'
 
 alerting:
   alertmanagers:
-  - static_configs:
-    - targets: ['localhost:9093']
+    - static_configs:
+        - targets: ['localhost:9093']
 
 rule_files:
-  # - "first_rules.yml"
-  # - "second_rules.yml"
+  - rules/blackbox.yml
 
 scrape_configs:
-  - job_name: 'prometheus'
-    scrape_interval: 5s
-    scrape_timeout: 5s
+  - job_name: node_garage
+    scrape_interval: 30s
+    scrape_timeout: 10s
     static_configs:
-      - targets: ['localhost:9090']
-  - job_name: 'nginx'
-    scrape_interval: 5s
-    scrape_timeout: 5s
-    static_configs:
-      - targets: ['localhost:9113']
-  - job_name: 'fermium-ng'
+      - targets: ['10.200.1.1:9100']
+  - job_name: node_fermium
     scrape_interval: 30s
     scrape_timeout: 10s
     static_configs:
       - targets: ['10.200.1.3:9100']
-  - job_name: 'printer'
+  - job_name: node_printer
     scrape_interval: 30s
     scrape_timeout: 10s
     static_configs:
       - targets: ['10.200.1.4:9100']
-  - job_name: 'vpnserver'
+  - job_name: websites
+    metrics_path: /probe
     scrape_interval: 30s
-    scrape_timeout: 10s
+    scrape_timeout: 15s
+    params:
+      module: [https_2xx]
     static_configs:
-      - targets: ['10.200.1.2:9100']
-  - job_name: 'fermium-smartmontools'
+      - targets:
+          - https://rcmd.space
+          - https://tiredsysadmin.cc
+          - https://notifications.rcmd.space/health
+          - https://api.rcmd.space/v6/healthcheck
+          - https://dav.rcmd.space/radicale/.web/
+          - https://api.rcmd.space/internal/healthcheck
+          - https://vpntower.tiredsysadmin.cc/flow-health
+          - https://tiredsysadmin.cc/media/pics/2026-10-16-22-13-36-675-3ege7djf6yyu7n5u4zy5iytsrnwe.jpg
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: __param_target
+      - source_labels: [__param_target]
+        target_label: instance
+      - target_label: __address__
+        replacement: 127.0.0.1:9115
+  - job_name: internal_websites
+    metrics_path: /probe
     scrape_interval: 30s
-    scrape_timeout: 10s
+    scrape_timeout: 15s
+    params:
+      module: [http_2xx]
     static_configs:
-      - targets: ['10.200.1.3:9633']
-  - job_name: 'dafuq'
-    scrape_interval: 15s
-    scrape_timeout: 10s
-    static_configs:
-      - targets: ['127.0.0.1:8881']
+      - targets: [http://10.200.1.3:32900/health/ingest]
+        labels: {site: traccar}
+      - targets: [http://10.200.1.1:30085/pages/notes/sprints]
+        labels: {site: wiki}
+      - targets: [http://10.200.1.1:30031/api/health]
+        labels: {site: grafana}
+      - targets: [http://10.200.1.3:32500/api/health]
+        labels: {site: achieveburger}
+      - targets: [http://10.200.1.3:32300/api/health]
+        labels: {site: multiposter}
+      - targets: [http://10.200.1.3:32800/healthz]
+        labels: {site: open-calendar}
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: __param_target
+      - source_labels: [__param_target]
+        target_label: url
+      - source_labels: [__param_target]
+        target_label: instance
+      - source_labels: [site]
+        regex: (.+)
+        target_label: instance
+      - target_label: __address__
+        replacement: 127.0.0.1:9115

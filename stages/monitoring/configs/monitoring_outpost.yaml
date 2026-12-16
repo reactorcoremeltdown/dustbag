@@ -1,0 +1,126 @@
+---
+kind: "iac.rcmd.space/package"
+id: "monitoring.prometheus.packages"
+package:
+  - name: "prometheus"
+  - name: "prometheus-alertmanager"
+  - name: "prometheus-blackbox-exporter"
+  - name: "webhook"
+
+### Webhook
+---
+kind: "iac.rcmd.space/directory.v2"
+id: "monitoring.webhook.directories"
+directory:
+  - name: "/etc/systemd/system/webhook.service.d"
+    mode: "755"
+    ownership: "root:root"
+---
+kind: "iac.rcmd.space/file.v2"
+id: "monitoring.webhook.configs"
+annotations:
+  triggers:
+    - "monitoring.webhook.restart"
+file:
+  - name: "/etc/systemd/system/webhook.service.d/service.conf"
+    mode: "644"
+    ownership: "root:root"
+    source: "stages/monitoring/files/etc/systemd/system/webhook.service.d/service.conf"
+  - name: "/etc/webhook.conf"
+    mode: "644"
+    ownership: "root:root"
+    source: "stages/monitoring/files/etc/webhook.conf"
+
+### Prometheus configs
+---
+kind: "iac.rcmd.space/file.v2"
+id: "monitoring.prometheus.configs"
+annotations:
+  triggers:
+    - "monitoring.prometheus.restart"
+file:
+  - name: "/etc/prometheus/prometheus.yml"
+    mode: "644"
+    ownership: "root:root"
+    source: "stages/monitoring/files/etc/prometheus/prometheus.yml"
+  - name: "/etc/prometheus/rules/blackbox.yml"
+    mode: "644"
+    ownership: "root:root"
+    source: "stages/monitoring/files/etc/prometheus/rules/blackbox.yml"
+
+### Alertmanager configs
+---
+kind: "iac.rcmd.space/file.v2"
+id: "monitoring.alertmanager.configs"
+annotations:
+  triggers:
+    - "monitoring.alertmanager.restart"
+file:
+  - name: "/etc/prometheus/alertmanager.yml"
+    mode: "644"
+    ownership: "root:root"
+    source: "stages/monitoring/files/etc/prometheus/alertmanager.yml"
+
+### Blackbox exporter configs
+---
+kind: "iac.rcmd.space/file.v2"
+id: "monitoring.blackbox.configs"
+annotations:
+  triggers:
+    - "monitoring.blackbox.restart"
+file:
+  - name: "/etc/prometheus/blackbox.yml"
+    mode: "644"
+    ownership: "root:root"
+    source: "stages/monitoring/files/etc/prometheus/blackbox.yml"
+
+### Notifiers
+---
+kind: "iac.rcmd.space/directory.v2"
+id: "monitoring.prometheus.directories"
+directory:
+  - name: "/etc/prometheus/alertmanager-notifiers"
+    mode: "755"
+    ownership: "root:root"
+---
+kind: "iac.rcmd.space/file.v2"
+id: "monitoring.prometheus.alertmanager.notifiers"
+file:
+  - name: "/etc/prometheus/alertmanager-notifiers/gotify.sh"
+    mode: "755"
+    ownership: "root:root"
+    source: "stages/monitoring/files/etc/prometheus/alertmanager-notifiers/gotify.sh"
+  - name: "/etc/prometheus/alertmanager-notifiers/telegram.sh"
+    mode: "755"
+    ownership: "root:root"
+    source: "stages/monitoring/files/etc/prometheus/alertmanager-notifiers/telegram.sh"
+  - name: "/etc/prometheus/alertmanager-notifiers/gotify-disaster.sh"
+    mode: "755"
+    ownership: "root:root"
+    source: "stages/monitoring/files/etc/prometheus/alertmanager-notifiers/gotify-disaster.sh"
+
+### Restarts
+---
+kind: "iac.rcmd.space/command"
+id: "monitoring.webhook.restart"
+command:
+  - createCommand: "systemctl reset-failed webhook.service && systemctl enable webhook.service && systemctl restart webhook.service"
+    deleteCommand: "/bin/true"
+---
+kind: "iac.rcmd.space/command"
+id: "monitoring.prometheus.restart"
+command:
+  - createCommand: "systemctl reset-failed prometheus.service && systemctl enable prometheus.service && systemctl restart prometheus.service"
+    deleteCommand: "/bin/true"
+---
+kind: "iac.rcmd.space/command"
+id: "monitoring.blackbox.restart"
+command:
+  - createCommand: "systemctl reset-failed prometheus-blackbox-exporter.service && systemctl enable prometheus-blackbox-exporter.service && systemctl restart prometheus-blackbox-exporter.service"
+    deleteCommand: "/bin/true"
+---
+kind: "iac.rcmd.space/command"
+id: "monitoring.alertmanager.restart"
+command:
+  - createCommand: "systemctl reset-failed prometheus-alertmanager.service && systemctl enable prometheus-alertmanager.service && systemctl restart prometheus-alertmanager.service"
+    deleteCommand: "/bin/true"
