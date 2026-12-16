@@ -1,0 +1,2 @@
+# Managed by https://git.rcmd.space/rcmd/dustbag
+ARGS="--config.file /etc/prometheus/blackbox.yml --web.listen-address=127.0.0.1:9115 --web.listen-address=10.200.1.2:9115"

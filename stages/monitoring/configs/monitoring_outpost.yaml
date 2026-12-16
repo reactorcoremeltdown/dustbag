@@ -39,6 +39,10 @@ annotations:
   triggers:
     - "monitoring.prometheus.restart"
 file:
+  - name: "/etc/default/prometheus"
+    mode: "644"
+    ownership: "root:root"
+    source: "stages/monitoring/files/etc/default/prometheus"
   - name: "/etc/prometheus/prometheus.yml"
     mode: "644"
     ownership: "root:root"
@@ -56,6 +60,10 @@ annotations:
   triggers:
     - "monitoring.alertmanager.restart"
 file:
+  - name: "/etc/default/prometheus-alertmanager"
+    mode: "644"
+    ownership: "root:root"
+    source: "stages/monitoring/files/etc/default/prometheus-alertmanager"
   - name: "/etc/prometheus/alertmanager.yml"
     mode: "644"
     ownership: "root:root"
@@ -69,6 +77,10 @@ annotations:
   triggers:
     - "monitoring.blackbox.restart"
 file:
+  - name: "/etc/default/prometheus-blackbox-exporter"
+    mode: "644"
+    ownership: "root:root"
+    source: "stages/monitoring/files/etc/default/prometheus-blackbox-exporter"
   - name: "/etc/prometheus/blackbox.yml"
     mode: "644"
     ownership: "root:root"
