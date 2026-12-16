@@ -72,6 +72,8 @@ scrape_configs:
         labels: {site: multiposter}
       - targets: [http://10.200.1.3:32800/healthz]
         labels: {site: open-calendar}
+      - targets: [http://10.200.1.3:32283/api/server/ping]
+        labels: {site: immich}
     relabel_configs:
       - source_labels: [__address__]
         target_label: __param_target

@@ -129,18 +129,6 @@ items:
       - gotify
       - telegram
       - alert_fatigue
-  - name: main_website
-    plugin: check_http_success_rate
-    warningThreshold: "98"
-    criticalThreshold: "97"
-    flowOperator: downwards
-    option: https://rcmd.space
-    interval: 63s
-    description: RCMD.space website
-    hostname: fermium-wg.tiredsysadmin.cc
-    notify:
-      - gotify
-      - alert_fatigue
   - name: iacd
     plugin: check_systemd_service
     option: iacd.service
