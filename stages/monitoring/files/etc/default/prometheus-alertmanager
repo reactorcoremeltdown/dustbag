@@ -1,2 +1,2 @@
 # Managed by https://git.rcmd.space/rcmd/dustbag
-ARGS="--web.listen-address=127.0.0.1:9093 --web.listen-address=10.200.1.2:9093"
+ARGS="--web.listen-address=127.0.0.1:9093 --web.listen-address=10.200.1.2:9093 --data.retention=168h"
