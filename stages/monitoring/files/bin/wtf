@@ -1,75 +1,12 @@
-#!/usr/bin/env bash
+#!/bin/sh
+# Print currently firing Prometheus alerts.
+set -eu
 
-IFS=$'\n'
+PROM_URL="${1:-${PROM_URL:-http://10.200.1.2:9090}}"
 
-function get_lights() {
-    CHECKS=$(curl -s http://localhost:8881/ | jq -cr 'sort_by(.Plugin) | .[]')
-
-    for check in ${CHECKS}; do
-        source <(echo "${check}" | jq -r '. | del(.Notify) | to_entries[] | [.key,(.value|@sh)] | join("=")')
-        case ${Status} in
-            "0")
-                echo -en "\e[32m•\e[0m "
-                ;;
-            "1")
-                echo -en "\e[33m•\e[0m "
-                ;;
-            "2")
-                echo -en "\e[31m•\e[0m "
-                ;;
-            "-1")
-                echo -en "\e[31m•\e[0m "
-                ;;
-        esac
-    done
-    echo -e "\n\n"
-}
-
-function get_descriptions() {
-    if [[ "${1}" != "" ]]; then
-        CHECKS=$(curl -s "http://localhost:8881/?check=${1}")
-
-    else
-        CHECKS=$(curl -s http://localhost:8881/ | jq -cr 'sort_by(.Plugin) | .[]')
-
-    fi
-    for check in ${CHECKS}; do
-        source <(echo "${check}" | jq -r '. | del(.Notify) | to_entries[] | [.key,(.value|@sh)] | join("=")')
-        case ${Status} in
-            "0")
-                echo -e "\e[32m${Name}: OK  \e[0m\e[90m${Output}\e[0m\n\t${Description}\n"
-                ;;
-            "1")
-                echo -e "\e[33m${Name}: WARNING  \e[0m\e[90m${Output}\e[0m\n\t${Description}\n"
-                ;;
-            "2")
-                echo -e "\e[31m${Name}: CRITICAL  \e[0m\e[31m${Output}\e[0m\n\t${Description}\n"
-                ;;
-            "-1")
-                echo -e "\e[31m${Name}: TIMEOUT  \e[0m\e[31m${Output}\e[0m\n\t${Description}\n"
-                ;;
-        esac
-    done
-
-    echo ""
-}
-
-case ${1} in
-    "launch")
-        RESPONSE=$(curl -s -XPOST "http://localhost:8881/?check=${2}&counter=3000000")
-
-        if [[ ${RESPONSE} = "OK" ]]; then
-            for i in `seq 3 -1 1`; do
-                echo -e "\e[2A\e[KWait for it... ${i}\n"
-                sleep 1
-            done
-            get_descriptions "${2}"
-        else
-            echo "No such check: ${2}"
-        fi
-        ;;
-    *)
-        get_lights
-        get_descriptions
-        ;;
-esac
+curl -fsS --max-time 10 "$PROM_URL/api/v1/alerts" | jq -r '
+  .data.alerts[]
+  | select(.state == "firing")
+  | "\(.labels.alertname): \(.annotations.summary // "")\n"
+    + ((.annotations.description // "") | split("\n") | map("  " + .) | join("\n"))
+'
