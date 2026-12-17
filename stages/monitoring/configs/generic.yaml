@@ -1,0 +1,5 @@
+---
+kind: "iac.rcmd.space/package"
+id: "monitoring.generic.packages"
+package:
+  - name: "prometheus-node-exporter"

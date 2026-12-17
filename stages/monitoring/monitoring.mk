@@ -1,13 +1,14 @@
 # Outpost server
 ifeq ($(MACHINE_ROLE), outpost)
-monitoring: repos monitoring_begin wtfd checks prometheus monitoring_end
+monitoring: repos monitoring_begin monitoring_generic checks prometheus monitoring_end
 	@echo "$(ccgreen)Setting up monitoring completed$(ccend)"
 else
-monitoring: repos monitoring_begin wtfd checks monitoring_end
+monitoring: repos monitoring_begin monitoring_generic checks monitoring_end
 	@echo "$(ccgreen)Setting up monitoring completed$(ccend)"
 endif
 
-wtfd:
+monitoring_generic:
+	iac stages/monitoring/configs/generic.yaml
 	iac stages/monitoring/configs/wtfd.yaml
 	@echo "$(ccgreen)Installing wtfd completed$(ccend)"
 
