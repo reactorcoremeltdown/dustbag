@@ -1,10 +1,10 @@
 #!/bin/sh
-# Print currently firing Prometheus alerts.
+# Print firing (red) and pending (yellow) Prometheus alerts.
 set -eu
 
 PROM_URL="${1:-${PROM_URL:-http://10.200.1.2:9090}}"
 
-if [ -t 1 ] && [ -z "${NO_COLOR:-}" ]; then
+if { [ -t 1 ] || [ -n "${FORCE_COLOR:-}" ]; } && [ -z "${NO_COLOR:-}" ]; then
   esc=$(printf '\033')
   red="${esc}[1;31m" yellow="${esc}[1;33m" dim="${esc}[2m" reset="${esc}[0m"
 else
@@ -13,9 +13,11 @@ fi
 
 curl -fsS --max-time 10 "$PROM_URL/api/v1/alerts" | jq -r \
   --arg red "$red" --arg yellow "$yellow" --arg dim "$dim" --arg reset "$reset" '
-  .data.alerts[]
-  | select(.state == "firing")
-  | (if .labels.severity == "critical" then $red else $yellow end) as $c
-  | "\($c)\(.labels.alertname)\($reset): \(.annotations.summary // "")\n"
-    + ((.annotations.description // "") | split("\n") | map("  \($dim)\(.)\($reset)") | join("\n\n"))
+  [.data.alerts[] | select(.state == "firing" or .state == "pending")]
+  | sort_by(.state != "firing", .labels.alertname)
+  | .[]
+  | (if .state == "firing" then $red else $yellow end) as $c
+  | "\($c)[\(.state)] \(.labels.alertname)\($reset): \(.annotations.summary // "")"
+    + ((.annotations.description // "")
+       | if . == "" then "" else "\n" + (split("\n") | map("  \($dim)\(.)\($reset)") | join("\n")) end)
 '
