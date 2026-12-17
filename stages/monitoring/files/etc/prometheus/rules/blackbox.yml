@@ -43,3 +43,12 @@ groups:
           summary: "Unit {{ $labels.name }} failed on {{ $labels.job }}, check with journalctl -xeu {{ $labels.name }}"
           resolved_summary: "Unit {{ $labels.name }} restored on {{ $labels.job }}"
           description: "Monitoring systemd units"
+      - alert: NodeRestartRequired
+        expr: node_reboot_required > 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Node {{ $labels.instance }} needs a reboot to run newer kernel version"
+          resolved_summary: "Node {{ $labels.instance }} runs up to date kernel"
+          description: "OS needs a restart"
