@@ -52,3 +52,12 @@ groups:
           summary: "Node {{ $labels.job }} needs a reboot to run newer kernel version"
           resolved_summary: "Node {{ $labels.job }} runs up to date kernel"
           description: "OS needs a restart"
+      - alert: HighDiskTemperature
+        expr: smartctl_device_temperature > 60
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Disk {{ $labels.device }} on {{ $labels.job }} is {{ $value }} degrees hot"
+          resolved_summary: "The temperature of disk {{ $labels.device }} on {{ $labels.job }} is below 60 degrees"
+          description: "Disk temperature"
