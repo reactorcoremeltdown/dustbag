@@ -2,10 +2,10 @@
 ---
 route:
   receiver: webhook
-  group_by: ['name', 'instance']
-    group_wait: 30s
-    group_interval: 5m
-    repeat_interval: 7d
+  group_by: ['alertname', 'instance']
+  group_wait: 30s
+  group_interval: 5m
+  repeat_interval: 7d
 
 receivers:
   - name: webhook
