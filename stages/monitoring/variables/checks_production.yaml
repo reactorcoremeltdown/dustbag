@@ -33,38 +33,6 @@ items:
       - telegram
       - gotify
       - alert_fatigue
-  - name: prod_syncthing_service
-    plugin: check_systemd_service
-    option: syncthing@syncthing.service
-    interval: 1m
-    description: 'Syncthing: production (systemd service)'
-    hostname: garage.rcmd.space
-    timeoutSec: 120
-    notify:
-      - telegram
-      - gotify
-      - alert_fatigue
-  - name: prod_firewalld
-    plugin: check_systemd_service
-    option: firewalld.service
-    interval: 1m
-    description: 'Firewalld: production (systemd service)'
-    hostname: garage.rcmd.space
-    timeoutSec: 120
-    notify:
-      - telegram
-      - gotify
-      - alert_fatigue
-  - name: prod_iacd
-    plugin: check_systemd_service
-    option: iacd.service
-    interval: 1m
-    description: 'IACD: production (systemd service)'
-    hostname: garage.rcmd.space
-    timeoutSec: 120
-    notify:
-      - telegram
-      - alert_fatigue
   - name: prod_syncthing
     plugin: check_http_success_rate
     warningThreshold: "99"
@@ -80,15 +48,6 @@ items:
       - alert_fatigue
     suppressedBy:
       - prod_syncthing_service
-  - name: dav_https
-    plugin: check_https_certificate
-    option: dav.rcmd.space
-    interval: 10m
-    description: Radicale SSL certificate
-    hostname: garage.rcmd.space
-    notify:
-      - gotify
-      - alert_fatigue
   - name: check_vcfb_updates
     plugin: check_website_diff
     option: https://vcfb.de
@@ -142,18 +101,6 @@ items:
     notify:
       - gotify
       - alert_fatigue
-  - name: gotify_health
-    plugin: check_http_success_rate
-    warningThreshold: "99"
-    criticalThreshold: "97"
-    flowOperator: downwards
-    option: https://notifications.rcmd.space/health
-    interval: 1m
-    description: 'Gotify online status'
-    hostname: notifications.rcmd.space
-    notify:
-      - telegram
-      - alert_fatigue
   - name: kernel_version
     plugin: check_kernel_version
     option: ""
@@ -186,24 +133,6 @@ items:
       - gotify
       - telegram
       - alert_fatigue
-  - name: api_https
-    plugin: check_https_certificate
-    option: api.rcmd.space
-    interval: 10m
-    description: API HTTPS certificate
-    hostname: garage.rcmd.space
-    notify:
-      - gotify
-      - alert_fatigue
-  - name: gotify_https
-    plugin: check_https_certificate
-    option: notifications.rcmd.space
-    interval: 10m
-    description: Gotify HTTPS certificate
-    hostname: notifications.rcmd.space
-    notify:
-      - telegram
-      - alert_fatigue
   - name: explosions_zp
     plugin: check_ua_explosions
     option: "12"
@@ -213,39 +142,6 @@ items:
     notify:
       - telegram
       - gotify_disaster
-  - name: caldav_backups
-    plugin: check_duplicity_backup
-    option: file:///var/storage/wastebox/Backups/radicale/
-    interval: 6h
-    description: CalDAV backups
-    hostname: garage.rcmd.space
-    suppressedBy:
-      - webdav_filesystem
-    notify:
-      - telegram
-      - alert_fatigue
-  - name: kanboard_backups
-    plugin: check_duplicity_backup
-    option: file:///var/storage/wastebox/Backups/kanboard/
-    interval: 6h
-    description: Kanboard backups
-    hostname: garage.rcmd.space
-    suppressedBy:
-      - webdav_filesystem
-    notify:
-      - telegram
-      - alert_fatigue
-  - name: website_backups
-    plugin: check_duplicity_backup
-    option: file:///var/storage/wastebox/Backups/websites/
-    interval: 6h
-    description: Website backups
-    hostname: garage.rcmd.space
-    suppressedBy:
-      - webdav_filesystem
-    notify:
-      - telegram
-      - alert_fatigue
   - name: fermium_online
     plugin: check_deviceping
     option: fermium.rcmd.space
