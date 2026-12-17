@@ -49,6 +49,6 @@ groups:
         labels:
           severity: critical
         annotations:
-          summary: "Node {{ $labels.instance }} needs a reboot to run newer kernel version"
-          resolved_summary: "Node {{ $labels.instance }} runs up to date kernel"
+          summary: "Node {{ $labels.job }} needs a reboot to run newer kernel version"
+          resolved_summary: "Node {{ $labels.job }} runs up to date kernel"
           description: "OS needs a restart"
