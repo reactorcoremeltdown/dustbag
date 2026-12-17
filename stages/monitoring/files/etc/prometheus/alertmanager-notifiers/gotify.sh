@@ -13,22 +13,24 @@ jq -c '.alerts[]' "$p" | while read -r a; do
   status=$(jq -r .status <<<"${a}")
   status_emoji="❌❌❌"
   bot_token=` jq -r '.secrets."gotify-ng"[] | select( .name == "critical" ) | .token' /etc/secrets/secrets.json `
+  summary=$(jq -r '.annotations.summary // ""' <<<"${a}")
 
 
   case ${status} in
     "resolved")
       status_emoji="✅✅✅"
       bot_token=` jq -r '.secrets."gotify-ng"[] | select( .name == "ok" ) | .token' /etc/secrets/secrets.json `
+      summary=$(jq -r '.annotations.resolved_summary // ""' <<<"${a}")
       ;;
     "firing")
       status_emoji="❌❌❌"
       bot_token=` jq -r '.secrets."gotify-ng"[] | select( .name == "critical" ) | .token' /etc/secrets/secrets.json `
+      summary=$(jq -r '.annotations.summary // ""' <<<"${a}")
       ;;
   esac
 
   name=$(jq -r .labels.alertname <<<"${a}")
   inst=$(jq -r '.labels.instance // "-"' <<<"${a}")
-  summary=$(jq -r '.annotations.summary // ""' <<<"${a}")
   # Replace with your actual sender
   text="${status_emoji}\\nInstance: ${inst}\\nCheck name: ${name}\\nSummary: ${summary}"
   curl -s -XPOST \
