@@ -1,13 +1,4 @@
 items:
-  - name: dave_service
-    plugin: check_systemd_service
-    option: dave.service
-    interval: 1m
-    description: DAVE, a WebDAV server
-    hostname: garage.rcmd.space
-    notify:
-      - gotify
-      - alert_fatigue
   - name: disks_health
     plugin: check_dmesg_disks
     option: ""
@@ -67,16 +58,6 @@ items:
     hostname: fermium-wg.tiredsysadmin.cc
     notify:
       - dummy
-  - name: podsync_service
-    plugin: check_systemd_service
-    option: podsync.service
-    interval: 1m
-    description: Podcast sync service
-    hostname: fermium-wg.tiredsysadmin.cc
-    notify:
-      - telegram
-      - gotify
-      - alert_fatigue
   - name: home_storage
     plugin: check_disk_space
     option: /
@@ -99,22 +80,6 @@ items:
     hostname: fermium-wg.tiredsysadmin.cc
     notify:
       - dummy
-  - name: home_printer
-    plugin: relay
-    option: http://printer.tiredsysadmin.cc:8881?check=home_printer
-    interval: 10m
-    timeoutSec: 240
-    description: '[relay] CUPS server online test'
-    notify:
-      - dummy
-  - name: home_printer_device
-    plugin: relay
-    option: http://printer.tiredsysadmin.cc:8881?check=home_printer_device
-    interval: 5m
-    timeoutSec: 240
-    description: '[relay] Checking printer status, Brother Industries, Ltd HL-2140 series'
-    notify:
-      - dummy
   - name: home_wireguard_network
     plugin: check_http_success_rate
     warningThreshold: "96"
@@ -127,23 +92,5 @@ items:
     hostname: fermium-wg.tiredsysadmin.cc
     notify:
       - gotify
-      - telegram
-      - alert_fatigue
-  - name: iacd
-    plugin: check_systemd_service
-    option: iacd.service
-    interval: 1m
-    description: 'IACD: production (systemd service)'
-    timeoutSec: 120
-    notify:
-      - telegram
-      - alert_fatigue
-  - name: dave
-    plugin: check_systemd_service
-    option: dave.service
-    interval: 1m
-    description: 'Dave, a compact webdav server'
-    timeoutSec: 120
-    notify:
       - telegram
       - alert_fatigue
