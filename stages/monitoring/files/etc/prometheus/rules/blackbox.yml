@@ -61,3 +61,12 @@ groups:
           summary: "Disk {{ $labels.device }} on {{ $labels.job }} is {{ $value }} degrees hot"
           resolved_summary: "The temperature of disk {{ $labels.device }} on {{ $labels.job }} is below 60 degrees"
           description: "Disk temperature"
+      - alert: FileNotFound
+        expr: file_exists < 1
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "File {{ $labels.path }} not found on {{ $labels.instance }}"
+          resolved_summary: "File {{ $labels.path }} on {{ $labels.instance }} is in place"
+          description: "Checks file existence on disk"
