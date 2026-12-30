@@ -1,6 +1,7 @@
 ---
 files:
   - name: /mnt/snapraid/parity1/snapraid.parity
+  - name: /mnt/snapraid/parity2/snapraid.parity
   - name: /mnt/snapraid/data1/.snapraid.content
   - name: /mnt/snapraid/data2/.snapraid.content
   - name: /mnt/snapraid/data3/.snapraid.content
