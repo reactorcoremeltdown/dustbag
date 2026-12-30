@@ -15,7 +15,7 @@ multitemplate:
 kind: "iac.rcmd.space/file.v2"
 id: "monitoring.configs.checkfile"
 file:
-  - name: "/etc/prometheus/prometheus_check-file.yml"
+  - name: "/etc/monitoring/prometheus_check-file.yml"
     mode: "644"
     ownership: "root:root"
     source: "stages/monitoring/variables/homeserver/prometheus_check-file.yml"
