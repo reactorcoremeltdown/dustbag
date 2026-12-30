@@ -5,7 +5,7 @@ TMP=$(mktemp)
 OUT="/var/lib/prometheus/node-exporter/check_file.prom"
 
 {
-    for f in $(yq -r .files /etc/monitoring/prometheus_check-file.yml); do
+    for f in $(yq -r '.files[].name' /etc/monitoring/prometheus_check-file.yml); do
         if [ -e "${f}" ]; then
             echo "file_exists{path=\"$f\"} 1"
         else
