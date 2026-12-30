@@ -3,3 +3,11 @@ kind: "iac.rcmd.space/package"
 id: "monitoring.generic.packages"
 package:
   - name: "prometheus-node-exporter"
+---
+kind: "iac.rcmd.space/file.v2"
+id: "monitoring.generic.scripts"
+file:
+  - name: "/usr/local/bin/prometheus_check-file.sh"
+    mode: "755"
+    ownership: "root:root"
+    source: "stages/monitoring/files/usr/local/bin/prometheus_check-file.sh"
