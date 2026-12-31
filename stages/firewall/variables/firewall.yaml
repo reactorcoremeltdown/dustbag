@@ -63,9 +63,14 @@ rules:
     protocol: udp
     address_v4: worldv4
     address_v6: worldv6
-  - name: Mosh server
+  - name: Mosh/crush server
     port: 60000-61000
     protocol: udp
+    address_v4: worldv4
+    address_v6: worldv6
+  - name: Mosh/crush server
+    port: 60000-61000
+    protocol: tcp
     address_v4: worldv4
     address_v6: worldv6
   - name: Wireguard
