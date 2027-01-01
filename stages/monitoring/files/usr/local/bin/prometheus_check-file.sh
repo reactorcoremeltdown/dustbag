@@ -1,5 +1,8 @@
 #!/usr/bin/env bash
 
+set -euo pipefail
+PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+
 IFS=$'\n'
 TMP=$(mktemp)
 OUT="/var/lib/prometheus/node-exporter/check_file.prom"
