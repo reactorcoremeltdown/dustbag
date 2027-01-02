@@ -36,8 +36,8 @@ if [[ ${JOB_ID} != 'EOQ' ]]; then
     echo "Payload: ${JOB_PAYLOAD}"
 
     NET_GROWTH=$(echo "${JOB_PAYLOAD}" | jq -r '.growth')
-    if ! test -z ${WEIGHT}; then
-            sqlite3 /home/ledger/expenses.db "insert into net_growth (growth) values (${WEIGHT})"
+    if ! test -z ${NET_GROWTH}; then
+            sqlite3 /home/ledger/expenses.db "insert into net_growth (growth) values (${NET_GROWTH})"
 
             echo "Unlocking job"
             UNLOCK_JOB_TOKEN=$(curl -s -XPOST -H "${UA}" --data-urlencode "token=${USER_TOKEN}" https://api.rcmd.space/v6/token/get)
