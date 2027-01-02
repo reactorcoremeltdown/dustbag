@@ -35,7 +35,7 @@ if [[ ${JOB_ID} != 'EOQ' ]]; then
 
     echo "Payload: ${JOB_PAYLOAD}"
 
-    NET_GROWTH=$(echo "${JOB_PAYLOAD}" | jq -r '.growth')
+    NET_GROWTH=$(echo "${JOB_PAYLOAD}" | jq -r '.net_growth')
     if ! test -z ${NET_GROWTH}; then
             sqlite3 /home/ledger/expenses.db "insert into net_growth (growth) values (${NET_GROWTH})"
 
