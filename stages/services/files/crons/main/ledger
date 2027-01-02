@@ -13,3 +13,4 @@
 #30 7 * * 2,4,6 /home/ledger/bin/weekly_expenses.sh
 57 23 * * * /home/ledger/bin/total_alert_fatigue.sh 2>&1 | systemd-cat -t ledger -p info
 30 22 * * * /home/ledger/bin/gadgetbridge_stats.sh 2>&1 | systemd-cat -t ledger -p info
+* * * * * /home/ledger/bin/track_net_growth.sh 2>&1 | systemd-cat -t ledger -p info
